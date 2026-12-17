@@ -116,6 +116,8 @@ h2 svg {width:27px;height:27px;stroke-width:2.7;stroke-linecap:square}
   border-radius:10px;font-size:20px;font-weight:850;line-height:1.4;transition:background .15s;
 }
 .semi .player {min-height:75px}
+.name {min-width:0;overflow-wrap:anywhere;text-align:left;unicode-bidi:isolate}
+.player .name {line-height:1.25}
 .portrait {
   display:grid;place-items:center;flex:none;
   width:48px;height:48px;border-radius:11px;background:var(--tint);
@@ -170,14 +172,23 @@ dialog .actions {margin-top:24px}
 dialog .btn {flex:auto;padding-inline:9px}
 .guide p {margin:4px 0 13px}
 .guide p:last-child {padding:12px;border-radius:10px;background:#eef5fd;margin-top:20px;font-size:13px}
+#names {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 10px}
+#names label {display:flex;align-items:center;gap:12px}
+#names input {
+  min-width:0;flex:1;font-size:16px;padding:10px 12px;border:2px solid #bac5d5;
+  border-radius:10px;background:#f7f9fc;line-height:1.4;
+}
+#names input:focus {outline:none;border-color:#276bc5;background:white}
+#name-error {color:#af2838;font-size:14px;font-weight:700}
+#restore-names {font-size:13px;padding:6px 0;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
 #link {margin-top:18px;width:100%;background:#f5f7fc;padding:12px;border:1px solid #adb7c6;font-size:16px;border-radius:8px}
 .champion {background:#cef0ff url(assets/field.png) center/cover;border-radius:12px;display:flex;align-items:center;flex-direction:column;padding:8px;border:2px solid var(--ink)}
 .champion img {width:160px;margin:-4px 0 0}
-.champion strong {font-size:20px;font-weight:900;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:2px 14px}
+.champion strong {font-size:20px;font-weight:900;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:2px 14px;overflow-wrap:anywhere;max-width:100%;text-align:center}
 ol {margin:16px 0 0;padding:0}
-li {display:flex;align-items:center;gap:14px;height:50px;font-size:17px}
+li {display:flex;align-items:center;gap:14px;min-height:50px;font-size:17px}
 li+li {border-top:1px solid #e2e7ef}
-li b {width:48px;text-align:center;font-weight:900}
+li b {flex:none;width:48px;text-align:center;font-weight:900}
 li .portrait {width:38px;height:38px;border-radius:9px}
 #notice:not(:empty) {
   position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
@@ -202,6 +213,10 @@ li .portrait {width:38px;height:38px;border-radius:9px}
   .cup-label {padding:4px 10px;letter-spacing:1.4px}
   .cup-label img {width:12px}
 }
+@media(min-width:761px) and (max-width:840px) {
+  .toolbar .actions {gap:8px}
+  .toolbar .btn {padding-inline:9px;gap:5px;font-size:13px}
+}
 @media(max-width:760px) {
   .wrap {width:92%;max-width:600px}
   .nav {height:58px}
@@ -222,9 +237,10 @@ li .portrait {width:38px;height:38px;border-radius:9px}
   .cup-label {gap:5px;font-size:clamp(8px,1.8vw,11px);padding:4px 8px;letter-spacing:1.3px;border-radius:4px}
   .cup-label img {width:1.1em}
   .toolbar {display:block;margin:23px 0 21px}
-  .toolbar .actions {margin-top:14px}
+  .toolbar .actions {margin-top:14px;gap:8px}
   .toolbar .actions:not(:has(button:not([hidden]))) {display:none}
-  .toolbar .btn {flex:1;padding:8px;min-height:40px;font-size:14px}
+  .toolbar .btn {flex:1 0 auto;padding:8px 4px;min-height:40px;font-size:clamp(12px,3.45vw,14px);gap:5px}
+  .toolbar .btn svg {width:17px;height:17px}
   .summary {justify-content:space-between;gap:4px}
   h2 {font-size:19px;gap:6px}
   h2 svg {width:21px;height:21px}
@@ -240,7 +256,7 @@ li .portrait {width:38px;height:38px;border-radius:9px}
   .match {border-radius:13px;box-shadow:0 3px var(--depth),0 4px #8490a3}
   .match h3 {height:36px;font-size:15px;gap:7px}
   .match h3 img {width:20px}
-  .semi {overflow:visible}
+  .semi {overflow:visible;align-self:stretch}
   .semi h3 {border-radius:11px 11px 0 0}
   .players {padding:5px}
   .player,.semi .player {min-height:55px;gap:9px;padding:5px 7px;font-size:16px}
@@ -281,6 +297,9 @@ li .portrait {width:38px;height:38px;border-radius:9px}
   h2 {font-size:17px}
   .progress {font-size:11px}
   #segments i {width:8px}
+  .toolbar .actions {gap:6px}
+  .toolbar .btn {gap:4px;padding-inline:2px}
+  .toolbar .btn svg {width:15px;height:15px}
   .bracket {column-gap:8px}
   .semi .player {font-size:clamp(13px,4vw,15px);padding-inline:1px;gap:4px}
   .semi .pick {width:17px;height:17px}
@@ -315,5 +334,4 @@ li .portrait {width:38px;height:38px;border-radius:9px}
   .portrait {width:36px;height:36px}
   .vs {height:9px}
   .tip {margin:17px auto 10px}
-}
 }
